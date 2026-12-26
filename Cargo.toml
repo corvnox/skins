@@ -1,0 +1,19 @@
+[package]
+name = "corvnox-skins"
+description = "Interchangeable Corvnox terminal UI skins, chrome profiles and attachable UI modules"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/corvnox/skins"
+
+[lib]
+name = "corvnox_skins"
+path = "src/lib.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
