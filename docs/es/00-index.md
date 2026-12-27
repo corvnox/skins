@@ -13,23 +13,37 @@ ventanas, renderizador, entrada ni fuentes.
 La aplicación `window` lee estos valores y se encarga del dibujado, la gestión
 de ventanas, el enrutado de entrada y la persistencia.
 
+## Documentos
+
+1. [Especificación](01-specification.md) — incorporadas, modelo propio,
+   validación, codificación de estilos, política del registro y geometría.
+2. [Compilación](02-build.md) — toolchain, árbol RFMT, controles de calidad y
+   pruebas.
+3. [Uso](03-usage.md) — ejemplos incorporados, registro propio y análisis.
+4. [Requisitos](04-requirements.md) — funcionales, seguridad y matriz de
+   pruebas.
+
 ## API pública
 
-- `SkinId` (`MacOsTerminal`, `Iterm2`, `Kitty`, `PowerShell`) con `ALL`,
-  `as_str`, `label`, `next`, `previous`, `Default` (`Kitty`), alias en
-  `FromStr` (`macos`, `mac`, `macos-terminal`, `terminal`, `iterm`, `iterm2`,
-  `kitty`, `powershell`, `windows-terminal`, `wt`) y `Display`.
-- `profile(skin) -> SkinProfile` con `TitlebarSpec`, `ControlsSpec`,
-  `TabSpec`, `SpacingSpec`, indicadores de módulos y `menu_labels`.
-- `ModuleId` (`Titlebar`, `TabBar`, `MenuBar`, `StatusBar`, `Sidebar`),
-  `ModuleSet` (bitset: `EMPTY`, `ALL`, `contains`, `attach`, `detach`, `toggle`,
-  `with`, `iter`, `count`) y `default_modules(skin)`.
-- `ChromeLayout` y `chrome_layout(skin, modules, titlebar_mode_custom,
-  tab_bar_height_config, scale)`.
-- `Rect`, `TitlebarButton`, `titlebar_buttons`, `button_rects`,
-  `titlebar_drag_rect`, `titlebar_title_rect`.
-- `TabSlot` y `layout_tabs(window_width, count, active, spec, height, scale)`.
-- `MenuCommand`, `MenuEntry` y `menu_entries(skin)`.
+- `SkinId` incorporado (`MacOsTerminal`, `Iterm2`, `Kitty`, `PowerShell`) con
+  `ALL`, `as_str`, `label`, `next`, `previous`, `Default` (`Kitty`), alias en
+  `FromStr` y `Display`; `profile(skin) -> SkinProfile`.
+- Especificaciones reutilizables: `TitlebarSpec`, `ControlsSpec`, `TabSpec`,
+  `SpacingSpec`.
+- Enums de estilo con `FromStr`/`Display`: `ControlSide`, `ControlStyle`,
+  `TabStyle`, `AccentPosition`, con `ParseStyleError`.
+- Modelo propio: `SkinDefinition` con dueño (alias `CustomSkinProfile`),
+  validación vía `validate()`, `SkinValidationError` tipado y constantes de
+  límites públicas.
+- Registro: `SkinRegistry::builtin`, `register`, `get`, `profile`, `list`,
+  `contains`, `len`, `default_modules`, `chrome_layout`, `titlebar_buttons`,
+  `layout_tabs`, `menu_entries`, con `RegistryError`.
+- Módulos: `ModuleId`, `ModuleSet`, `default_modules(skin)` y
+  `default_modules_from_flags(menu, status, sidebar)`.
+- Geometría: `ChromeLayout`, `chrome_layout`, `chrome_layout_with_height`,
+  `Rect`, `TitlebarButton`, `titlebar_buttons`, `button_rects`,
+  `titlebar_drag_rect`, `titlebar_title_rect`, `TabSlot`, `layout_tabs`.
+- Menú: `MenuCommand`, `MenuEntry`, `menu_entries(skin)`.
 
 ## Perfiles incorporados
 
@@ -53,19 +67,13 @@ defecto y su altura de título de 32 px conserva la geometría actual de
 - Las escalas no finitas o no positivas usan `1.0`; los valores enormes se
   saturan en `u32::MAX`.
 - Los controles se ordenan `[Minimize, Maximize, Close]` de izquierda a
-  derecha. A la izquierda empiezan en `margin`; a la derecha terminan en
-  `window_width - margin`. Primero se reduce el espacio y después el tamaño,
-  sin desbordar ventanas diminutas.
+  derecha. Primero se reduce el espacio y después el tamaño, sin desbordar.
 - Los rectángulos de arrastre y título ocupan la altura de la barra, evitan
-  los botones y son disjuntos entre sí. Un título oculto tiene ancho cero y
-  deja el área libre al rectángulo de arrastre.
-- Las pestañas usan el ancho útil por pestaña limitado a
-  `[min_width, max_width]`, con `tab_gap` escalado entre slots. El ancho no baja
-  de `min_width`, así que las tiras muy densas pueden desbordar para que el
-  host las recorte o desplace.
+  los botones y son disjuntos. Un título oculto tiene ancho cero.
+- Las pestañas limitan el ancho útil a `[min_width, max_width]` con `tab_gap`
+  escalado; las tiras densas pueden desbordar para que el host recorte.
 - `chrome_layout` usa la altura de título del skin solo en modo personalizado
-  con el módulo de título acoplado; menú, estado y barra lateral miden 24, 22 y
-  200 px lógicos cuando están acoplados.
+  con el módulo de título acoplado; menú/estado/lateral miden 24/22/200 px.
 
 ## Compilación y pruebas
 

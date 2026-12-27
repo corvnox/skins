@@ -1,62 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Attachable and detachable terminal UI modules.
+//! Compact bitset of attached modules.
 
-use crate::skin::{SkinId, profile};
-
-/// One attachable UI module.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum ModuleId {
-    /// Client-side titlebar strip with window controls and title.
-    Titlebar,
-    /// Tab strip listing open tabs.
-    TabBar,
-    /// Menu bar with actionable commands.
-    MenuBar,
-    /// Bottom status bar.
-    StatusBar,
-    /// Side panel.
-    Sidebar,
-}
-
-impl ModuleId {
-    /// Every module in canonical bit order.
-    pub const ALL: [ModuleId; 5] = [
-        ModuleId::Titlebar,
-        ModuleId::TabBar,
-        ModuleId::MenuBar,
-        ModuleId::StatusBar,
-        ModuleId::Sidebar,
-    ];
-
-    /// Stable machine identifier for configuration files and command names.
-    #[must_use]
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            ModuleId::Titlebar => "titlebar",
-            ModuleId::TabBar => "tab-bar",
-            ModuleId::MenuBar => "menu-bar",
-            ModuleId::StatusBar => "status-bar",
-            ModuleId::Sidebar => "sidebar",
-        }
-    }
-
-    /// Human readable module name for menus and settings.
-    #[must_use]
-    pub const fn label(self) -> &'static str {
-        match self {
-            ModuleId::Titlebar => "Titlebar",
-            ModuleId::TabBar => "Tab bar",
-            ModuleId::MenuBar => "Menu bar",
-            ModuleId::StatusBar => "Status bar",
-            ModuleId::Sidebar => "Sidebar",
-        }
-    }
-
-    const fn mask(self) -> u8 {
-        1 << (self as u8)
-    }
-}
+use crate::modules::ModuleId;
 
 /// A compact set of attached UI modules.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
@@ -162,27 +108,4 @@ impl IntoIterator for ModuleSet {
             index: 0,
         }
     }
-}
-
-/// Default module set for `skin`.
-///
-/// The titlebar and tab bar are always attached. The menu bar and status bar
-/// follow the profile flags, and the sidebar follows its profile flag (all
-/// built-in skins keep it detached by default).
-#[must_use]
-pub fn default_modules(skin: SkinId) -> ModuleSet {
-    let profile = profile(skin);
-    let mut set = ModuleSet::EMPTY
-        .with(ModuleId::Titlebar)
-        .with(ModuleId::TabBar);
-    if profile.menu_enabled {
-        set.attach(ModuleId::MenuBar);
-    }
-    if profile.status_enabled {
-        set.attach(ModuleId::StatusBar);
-    }
-    if profile.sidebar_enabled {
-        set.attach(ModuleId::Sidebar);
-    }
-    set
 }

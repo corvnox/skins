@@ -12,23 +12,33 @@ zero dependencies, and no OS, window, renderer, input or font types.
 The `window` application reads these values and owns all drawing, window
 management, input routing and persistence.
 
+## Documents
+
+1. [Specification](01-specification.md) — built-ins, custom model, validation,
+   style encoding, registry policy and shared geometry bridges.
+2. [Build](02-build.md) — toolchain, RFMT layout, quality gates and tests.
+3. [Usage](03-usage.md) — built-in examples, custom registration and parsing.
+4. [Requirements](04-requirements.md) — functional, safety and test matrix.
+
 ## Public API
 
-- `SkinId` (`MacOsTerminal`, `Iterm2`, `Kitty`, `PowerShell`) with `ALL`,
-  `as_str`, `label`, `next`, `previous`, `Default` (`Kitty`), `FromStr`
-  aliases (`macos`, `mac`, `macos-terminal`, `terminal`, `iterm`, `iterm2`,
-  `kitty`, `powershell`, `windows-terminal`, `wt`) and `Display`.
-- `profile(skin) -> SkinProfile` containing `TitlebarSpec`, `ControlsSpec`,
-  `TabSpec`, `SpacingSpec`, module flags and `menu_labels`.
-- `ModuleId` (`Titlebar`, `TabBar`, `MenuBar`, `StatusBar`, `Sidebar`),
-  `ModuleSet` (bitset: `EMPTY`, `ALL`, `contains`, `attach`, `detach`,
-  `toggle`, `with`, `iter`, `count`) and `default_modules(skin)`.
-- `ChromeLayout` and `chrome_layout(skin, modules, titlebar_mode_custom,
-  tab_bar_height_config, scale)`.
-- `Rect`, `TitlebarButton`, `titlebar_buttons`, `button_rects`,
-  `titlebar_drag_rect`, `titlebar_title_rect`.
-- `TabSlot` and `layout_tabs(window_width, count, active, spec, height, scale)`.
-- `MenuCommand`, `MenuEntry` and `menu_entries(skin)`.
+- Built-in `SkinId` (`MacOsTerminal`, `Iterm2`, `Kitty`, `PowerShell`) with
+  `ALL`, `as_str`, `label`, `next`, `previous`, `Default` (`Kitty`), `FromStr`
+  aliases and `Display`; `profile(skin) -> SkinProfile`.
+- Reusable specs: `TitlebarSpec`, `ControlsSpec`, `TabSpec`, `SpacingSpec`.
+- Style enums with `FromStr`/`Display`: `ControlSide`, `ControlStyle`,
+  `TabStyle`, `AccentPosition`, with `ParseStyleError`.
+- Custom model: owned `SkinDefinition` (alias `CustomSkinProfile`), validation
+  via `validate()`, typed `SkinValidationError`, and public bound constants.
+- Registry: `SkinRegistry::builtin`, `register`, `get`, `profile`, `list`,
+  `contains`, `len`, `default_modules`, `chrome_layout`, `titlebar_buttons`,
+  `layout_tabs`, `menu_entries`, with `RegistryError`.
+- Modules: `ModuleId`, `ModuleSet`, `default_modules(skin)` and
+  `default_modules_from_flags(menu, status, sidebar)`.
+- Geometry: `ChromeLayout`, `chrome_layout`, `chrome_layout_with_height`,
+  `Rect`, `TitlebarButton`, `titlebar_buttons`, `button_rects`,
+  `titlebar_drag_rect`, `titlebar_title_rect`, `TabSlot`, `layout_tabs`.
+- Menu: `MenuCommand`, `MenuEntry`, `menu_entries(skin)`.
 
 ## Built-in profiles
 
@@ -51,19 +61,13 @@ of 32 px preserves the existing `window` geometry.
 - Non-finite or non-positive scales fall back to `1.0`; oversized values
   saturate at `u32::MAX`.
 - Titlebar controls are ordered `[Minimize, Maximize, Close]` left to right.
-  Left controls start at `margin`; right controls end at
-  `window_width - margin`. Spacing shrinks first, then button size, so tiny
-  windows never overflow.
-- The drag and title rectangles span the bar height, avoid buttons, and are
-  disjoint from each other. A hidden title has zero width and leaves the free
-  area to the drag rectangle.
-- Tab slots use the usable width per tab clamped to
-  `[min_width, max_width]`, with scaled `tab_gap` between consecutive slots.
-  Widths stop shrinking at `min_width`, so very dense strips may overflow for
-  the host to clip or scroll.
-- `chrome_layout` uses the skin titlebar height only in custom titlebar mode
-  with the titlebar module attached; menu bar, status bar and sidebar are
-  24 px, 22 px and 200 px logically when attached.
+  Spacing shrinks first, then button size, so tiny windows never overflow.
+- Drag and title rectangles span the bar height, avoid buttons, and are
+  disjoint. A hidden title has zero width.
+- Tab slots clamp usable width to `[min_width, max_width]` with scaled
+  `tab_gap`; dense strips may overflow for the host to clip or scroll.
+- `chrome_layout` uses the skin titlebar height only in custom mode with the
+  titlebar module attached; menu/status/sidebar are 24/22/200 logical px.
 
 ## Build and test
 
