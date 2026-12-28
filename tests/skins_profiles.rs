@@ -174,10 +174,7 @@ fn kitty_profile_preserves_default_titlebar_geometry() {
     assert_eq!(kitty.tabs.style, TabStyle::KittyCompact);
     assert!(kitty.tabs.show_close);
     assert!(kitty.tabs.tab_gap > 0);
-    assert!(matches!(
-        kitty.tabs.accent,
-        AccentPosition::Top | AccentPosition::Bottom
-    ));
+    assert_eq!(kitty.tabs.accent, AccentPosition::Bottom);
     assert!(!kitty.menu_enabled);
     assert!(!kitty.status_enabled);
     assert!(!kitty.sidebar_enabled);
