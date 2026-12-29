@@ -50,8 +50,8 @@ de ventanas, el enrutado de entrada y la persistencia.
 | Skin | Barra de título | Controles | Pestañas | Menú | Estado | Barra lateral |
 |---|---|---|---|---|---|---|
 | macOS Terminal | 28 px, título centrado | semáforo, izquierda | MacRounded, sin acento | sí | no | no |
-| iTerm2 | 30 px | glifos, izquierda | ItermFlat, separadores, cerrar | sí | sí | no |
-| kitty | 32 px | glifos, derecha | KittyCompact, huecos, cerrar | no | no | no |
+| iTerm2 | 30 px | glifos, izquierda | ItermFlat, separadores, indicador inferior, cerrar | sí | sí | no |
+| kitty | 32 px | glifos, derecha | KittyCompact, huecos, indicador inferior, cerrar | no | no | no |
 | PowerShell | 32 px | glifos, derecha | WindowsSlanted, acento inferior, cerrar | sí | sí | no |
 
 `default_modules` acopla siempre la barra de título y la de pestañas; añade la

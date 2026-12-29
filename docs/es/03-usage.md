@@ -36,7 +36,7 @@ fn demo(registry: &mut SkinRegistry) -> Result<(), RegistryError> {
     skin.titlebar.controls.side = "left".parse().expect("estilo válido");
     skin.titlebar.controls.style = "glyphs".parse().expect("estilo válido");
     skin.tabs.style = "flat".parse().expect("estilo válido");
-    skin.tabs.accent = "bottom".parse().expect("estilo válido");
+    skin.tabs.accent = "dot".parse().expect("estilo válido");
     skin.menu_enabled = true;
     skin.menu_labels = vec![
         String::from("File"),

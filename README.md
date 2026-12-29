@@ -10,8 +10,8 @@ font integration.
 | `SkinId` | Label | Titlebar | Controls | Tabs | Default modules |
 |---|---|---|---|---|---|
 | `MacOsTerminal` | macOS Terminal | 28 px, centred title | traffic lights, left | rounded, no accent | titlebar, tab bar, menu bar |
-| `Iterm2` | iTerm2 | 30 px | glyphs, left | flat, separators, close | titlebar, tab bar, menu bar, status bar |
-| `Kitty` (default) | kitty | 32 px | glyphs, right | compact, gaps, close | titlebar, tab bar |
+| `Iterm2` | iTerm2 | 30 px | glyphs, left | flat, separators, bottom indicator, close | titlebar, tab bar, menu bar, status bar |
+| `Kitty` (default) | kitty | 32 px | glyphs, right | compact, gaps, bottom indicator, close | titlebar, tab bar |
 | `PowerShell` | PowerShell | 32 px | glyphs, right | slanted, bottom accent, close | titlebar, tab bar, menu bar, status bar |
 
 `SkinId` parses case-insensitive aliases (`macos`, `mac`, `macos-terminal`,

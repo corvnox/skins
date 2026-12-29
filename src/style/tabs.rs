@@ -66,12 +66,14 @@ impl FromStr for TabStyle {
 /// Placement of the active-tab accent line.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum AccentPosition {
-    /// No accent line.
+    /// No active-tab indicator.
     None,
-    /// Accent drawn along the top edge of the active tab.
+    /// Compact indicator line above the active tab content (legacy).
     Top,
-    /// Accent drawn along the bottom edge of the active tab.
+    /// Compact indicator line along the bottom inside the active tab.
     Bottom,
+    /// Small accent dot next to the active tab title.
+    Dot,
 }
 
 impl AccentPosition {
@@ -82,6 +84,7 @@ impl AccentPosition {
             Self::None => "none",
             Self::Top => "top",
             Self::Bottom => "bottom",
+            Self::Dot => "dot",
         }
     }
 }
@@ -96,12 +99,17 @@ impl FromStr for AccentPosition {
     type Err = ParseStyleError;
 
     fn from_str(input: &str) -> Result<Self, Self::Err> {
-        if matches(input, &["none"]) {
+        if matches(input, &["none", "off"]) {
             Ok(Self::None)
-        } else if matches(input, &["top"]) {
+        } else if matches(input, &["top", "line-top", "above"]) {
             Ok(Self::Top)
-        } else if matches(input, &["bottom"]) {
+        } else if matches(
+            input,
+            &["bottom", "line", "line-bottom", "below", "underline"],
+        ) {
             Ok(Self::Bottom)
+        } else if matches(input, &["dot", "indicator-dot", "bullet", "point"]) {
+            Ok(Self::Dot)
         } else {
             Err(ParseStyleError)
         }

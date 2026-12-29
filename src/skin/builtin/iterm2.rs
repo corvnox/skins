@@ -31,7 +31,7 @@ pub(in crate::skin) const PROFILE: SkinProfile = SkinProfile {
         max_width: 240,
         min_width: 120,
         show_close: true,
-        accent: AccentPosition::Top,
+        accent: AccentPosition::Bottom,
         separator: true,
         active_mix: 255,
         inactive_mix: 180,

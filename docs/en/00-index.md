@@ -45,8 +45,8 @@ management, input routing and persistence.
 | Skin | Titlebar | Controls | Tabs | Menu | Status | Sidebar |
 |---|---|---|---|---|---|---|
 | macOS Terminal | 28 px, title centred | traffic lights, left | MacRounded, no accent | yes | no | no |
-| iTerm2 | 30 px | glyphs, left | ItermFlat, separators, close | yes | yes | no |
-| kitty | 32 px | glyphs, right | KittyCompact, gaps, close | no | no | no |
+| iTerm2 | 30 px | glyphs, left | ItermFlat, separators, bottom indicator, close | yes | yes | no |
+| kitty | 32 px | glyphs, right | KittyCompact, gaps, bottom indicator, close | no | no | no |
 | PowerShell | 32 px | glyphs, right | WindowsSlanted, bottom accent, close | yes | yes | no |
 
 `default_modules` always attaches the titlebar and tab bar, then the menu bar

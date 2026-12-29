@@ -66,10 +66,22 @@ fn accent_position_parses_and_displays_canonically() {
         (AccentPosition::None, "none"),
         (AccentPosition::Top, "top"),
         (AccentPosition::Bottom, "bottom"),
+        (AccentPosition::Dot, "dot"),
     ] {
         assert_eq!(value.to_string(), text);
         assert_eq!(AccentPosition::from_str(text), Ok(value));
         assert_eq!(AccentPosition::from_str(&text.to_uppercase()), Ok(value));
+    }
+    for (alias, value) in [
+        ("line", AccentPosition::Bottom),
+        ("line-bottom", AccentPosition::Bottom),
+        ("underline", AccentPosition::Bottom),
+        ("line-top", AccentPosition::Top),
+        ("bullet", AccentPosition::Dot),
+        ("point", AccentPosition::Dot),
+        ("off", AccentPosition::None),
+    ] {
+        assert_eq!(AccentPosition::from_str(alias), Ok(value), "{alias}");
     }
     assert_eq!("left".parse::<AccentPosition>(), Err(ParseStyleError));
     assert!(!ParseStyleError.to_string().is_empty());
