@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+//! Default macOS-style menu ordering used by built-in and custom skins.
+
+use crate::menu::MenuEntry;
+use crate::menu::entry::{
+    CLOSE_PANE, CLOSE_TAB, COPY, NEW_TAB, NEXT_SKIN, NEXT_TAB, OPEN_SETTINGS, PASTE, PREVIOUS_SKIN,
+    PREVIOUS_TAB, QUIT, SPLIT_HORIZONTAL, SPLIT_VERTICAL, TOGGLE_FULLSCREEN, TOGGLE_MENU_BAR,
+    TOGGLE_PALETTE, TOGGLE_SIDEBAR, TOGGLE_STATUS_BAR, TOGGLE_TAB_BAR,
+};
+
+pub(super) static DEFAULT_MENU_ENTRIES: [MenuEntry; 19] = [
+    NEW_TAB,
+    CLOSE_TAB,
+    NEXT_TAB,
+    PREVIOUS_TAB,
+    SPLIT_VERTICAL,
+    SPLIT_HORIZONTAL,
+    CLOSE_PANE,
+    COPY,
+    PASTE,
+    TOGGLE_PALETTE,
+    OPEN_SETTINGS,
+    NEXT_SKIN,
+    PREVIOUS_SKIN,
+    TOGGLE_TAB_BAR,
+    TOGGLE_MENU_BAR,
+    TOGGLE_STATUS_BAR,
+    TOGGLE_SIDEBAR,
+    TOGGLE_FULLSCREEN,
+    QUIT,
+];
